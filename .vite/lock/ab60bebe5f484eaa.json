@@ -1,0 +1,14 @@
+{
+  "command": "dev",
+  "root": "C:/Users/Orange/Desktop/bank-app",
+  "configFile": null,
+  "mode": "development",
+  "pid": 25864,
+  "startTime": "win32:639320954710745337",
+  "urls": {
+    "local": [
+      "http://localhost:5173/"
+    ],
+    "network": []
+  }
+}
