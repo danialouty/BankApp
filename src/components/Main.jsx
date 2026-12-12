@@ -1,26 +1,21 @@
-import { useContext, useEffect } from 'react';
-import Card from './Card'
-import AccountsContext from '../context/AccountsContext';
-
-
+import { useContext, useEffect } from "react";
+import Card from "./Card";
+import BankContext from "../context/BankContext";
 
 const Main = () => {
-  const { state, setState } = useContext(AccountsContext);
-  // When Add or Delete happened, the data will be saved in the localStorage immediately.
-  useEffect(() => {
-    localStorage.setItem('bank-app-accounts', JSON.stringify(state.accounts))
-  }, [state.accounts]);
+  const { state, setState } = useContext(BankContext);
+  
 
   const handleDelete = (id) => {
     const reminingAccounts = state.accounts.filter(
-      (account) => account.id !== id
-    )
+      (account) => account.id !== id,
+    );
 
     setState({
       accounts: reminingAccounts,
-      numberOfAccounts: reminingAccounts.length
-    })
-  }
+      numberOfAccounts: reminingAccounts.length,
+    });
+  };
 
   return (
     <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-6 sm:px-6">
@@ -32,13 +27,16 @@ const Main = () => {
 
           <div className="grid gap-4 sm:grid-cols-2">
             {state.accounts.toReversed().map((account) => (
-              <Card account={account} onDelete={() => handleDelete(account.id)} />
+              <Card
+                account={account}
+                onDelete={() => handleDelete(account.id)}
+              />
             ))}
           </div>
         </section>
       </div>
     </main>
-  )
-}
+  );
+};
 
-export default Main
+export default Main;

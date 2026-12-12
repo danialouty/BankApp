@@ -2,7 +2,7 @@ import { Routes, Route } from 'react-router-dom';
 import { useState } from 'react';
 import AddAccount from './pages/AddAccount';
 import Home from './pages/Home'
-import AccountsContext from './context/AccountsContext';
+import BankContext from './context/BankContext';
 import api from 'app.js'
 
 function App() {
@@ -30,13 +30,13 @@ function App() {
 
   return (
     <>
-      <AccountsContext.Provider value={{ state, setState }}>
+      <BankContext.Provider value={{ state, setState }}>
         <Routes>
           <Route path='/' element={<Home />} />
 
           <Route path='/add-account' element={<AddAccount />} />
         </Routes>
-      </AccountsContext.Provider>
+      </BankContext.Provider>
     </>
   )
 }

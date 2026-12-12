@@ -1,19 +1,19 @@
-import Header from '../components/Header'
-import Footer from '../components/Footer'
-import Form from '../components/Form';
-import { useContext } from 'react';
-import AccountsContext from '../context/AccountsContext';
+import Header from "../components/Header";
+import Footer from "../components/Footer";
+import Form from "../components/Form";
+import { useContext } from "react";
+import BankContext from "../context/BankContext";
 
 function AddAccount() {
-  const {state, setState} = useContext (AccountsContext);
+  const { state, setState } = useContext(BankContext);
   const handleAdd = (newAccount) => {
     const updatedAccounts = [...state.accounts, newAccount];
 
     setState({
       accounts: updatedAccounts,
-      numberOfAccounts: updatedAccounts.length
-    })
-  }
+      numberOfAccounts: updatedAccounts.length,
+    });
+  };
   return (
     <div>
       <Header />
@@ -22,8 +22,7 @@ function AddAccount() {
       </div>
       <Footer />
     </div>
-  )
+  );
 }
 
-export default AddAccount
-
+export default AddAccount;
