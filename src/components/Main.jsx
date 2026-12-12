@@ -1,65 +1,44 @@
-import { useState } from "react";
-import "./Main.css";
-import AccountForm from "./AccountForm";
+import { useContext, useEffect } from 'react';
+import Card from './Card'
+import AccountsContext from '../context/AccountsContext';
 
-const initState = {
-  accounts: [
-    {
-      id: 1,
-      customerName: "Israa Othman",
-      accountNumber: "123456",
-      accountType: "Savings",
-    },
-    {
-      id: 2,
-      customerName: "Ahmad Zahran",
-      accountNumber: "987654",
-      accountType: "Student accounts",
-    },
-    {
-      id: 3,
-      customerName: "Sara Ali",
-      accountNumber: "456789",
-      accountType: "Current",
-    },
-    {
-      id: 4,
-      customerName: "Omar Khaled",
-      accountNumber: "789123",
-      accountType: "Savings",
-    },
-  ],
-  numberOfAccounts: 4,
-};
 
-function handleAddAccount(newAccount) {
-  setState((prevState) => ({
-    ...prevState,
-    accounts: [...prevState.accounts, newAccount],
-    numberOfAccounts: prevState.numberOfAccounts + 1,
-  }));
-}
 
-function Main() {
-  const [state, setState] = useState(initState);
+const Main = () => {
+  const { state, setState } = useContext(AccountsContext);
+  // When Add or Delete happened, the data will be saved in the localStorage immediately.
+  useEffect(() => {
+    localStorage.setItem('bank-app-accounts', JSON.stringify(state.accounts))
+  }, [state.accounts]);
+
+  const handleDelete = (id) => {
+    const reminingAccounts = state.accounts.filter(
+      (account) => account.id !== id
+    )
+
+    setState({
+      accounts: reminingAccounts,
+      numberOfAccounts: reminingAccounts.length
+    })
+  }
 
   return (
-    <main className="main-container">
-      <h2>Our Bank Accounts</h2>
-      <p>Total Accounts: {state.numberOfAccounts}</p>
-      <AccountForm onAddAccount={handleAddAccount} />
+    <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-6 sm:px-6">
+      <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,3fr)_minmax(0,1fr)]">
+        <section className="order-2 lg:order-1">
+          <h2 className="mb-4 text-xl font-semibold text-slate-900">
+            Accounts: {state.numberOfAccounts}
+          </h2>
 
-      <div className="accounts-container">
-        {state.accounts.map((account) => (
-          <div className="account-card" key={account.id}>
-            <h3>{account.customerName}</h3>
-            <p>Account Number: {account.accountNumber}</p>
-            <p>Account Type: {account.accountType}</p>
+          <div className="grid gap-4 sm:grid-cols-2">
+            {state.accounts.toReversed().map((account) => (
+              <Card account={account} onDelete={() => handleDelete(account.id)} />
+            ))}
           </div>
-        ))}
+        </section>
       </div>
     </main>
-  );
+  )
 }
 
-export default Main;
+export default Main
