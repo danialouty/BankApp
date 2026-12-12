@@ -1,3 +1,5 @@
-import {createContext} from "react";
-const BankContext = createContext();
+import { createContext } from "react";
+
+const BankContext = createContext ();
+
 export default BankContext;

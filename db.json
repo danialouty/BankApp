@@ -1,33 +1,32 @@
 {
   "accounts": [
     {
-      "id": 1,
-      "customerName": "Israa Othman",
+      "id": "1",
+      "customerName": "Asmaa",
       "accountNumber": "123456",
       "accountType": "Savings"
     },
-
     {
-      "id": 2,
-      "customerName": "Ahmad Zahran",
+      "id": "2",
+      "customerName": "Dania",
       "accountNumber": "987654",
       "accountType": "Student accounts"
     },
     {
       "id": "test-01",
-      "customerName": "Lina Test",
+      "customerName": "Larry",
       "accountNumber": "990001",
       "accountType": "Savings"
     },
     {
       "id": "test-02",
-      "customerName": "Omar Test",
+      "customerName": "Kormanji",
       "accountNumber": "990002",
       "accountType": "Student accounts"
     },
     {
       "id": "test-03",
-      "customerName": "Nour Test",
+      "customerName": "Pick me",
       "accountNumber": "990003",
       "accountType": "Savings"
     },
@@ -80,28 +79,10 @@
       "accountType": "Savings"
     },
     {
-      "id": "test-12",
-      "customerName": "Ali Test",
-      "accountNumber": "990012",
-      "accountType": "Student accounts"
-    },
-    {
-      "id": "test-13",
-      "customerName": "Maya Test",
-      "accountNumber": "990013",
-      "accountType": "Savings"
-    },
-    {
       "id": "test-14",
       "customerName": "Adam Test",
       "accountNumber": "990014",
       "accountType": "Student accounts"
-    },
-    {
-      "id": "test-15",
-      "customerName": "Leen Test",
-      "accountNumber": "990015",
-      "accountType": "Savings"
     },
     {
       "id": "test-16",
@@ -128,10 +109,11 @@
       "accountType": "Savings"
     },
     {
-      "id": "test-20",
-      "customerName": "Rami Test",
-      "accountNumber": "990020",
+      "id": "c19rseDzvzo",
+      "customerName": "jkhiuhiuhiou",
+      "accountNumber": "6576464",
       "accountType": "Student accounts"
     }
-  ]
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
 }
